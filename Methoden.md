@@ -1,0 +1,13 @@
+## Algemene methoden
+### Beschrijving data
+Als brondata gebruiken we het benchmarkbestand van de [https://www.studiekeuze123.nl/nse-instellingen](Nationale Studenten Enquête voor Instellingen)(NSE), zoals voorzien door studiekeuze123.nl. Voor deze enquête zijn alle studenten die studeren aan een Nederlandse Hoger Onderwijs Instelling uitgenodigd en in het benchmarkbestand bevinden zich alle studenten die aan minstens 1 vraag hebben deelgenomen. De vragenlijst bestaat uit 57 vragen waarvan 56 met elk 5 Likertschaal antwoordmogelijkheden: 1-zeer ontevreden tot 5-zeer tevreden, waarbij antwoord 3 neutraal is. Eén enkele vraag ("Heb je dit collegejaar begeleiding gehad?") bestaat uit twee antwoordmogelijkheden: 1-Ja/2-Nee. 
+
+### Algemene exclusiecriteria
+De volgende exclusiecriteria zijn gehanteerd:
+* Alle studenten die studeren bij een universiteit: deze zijn out-of-scope voor onze NSE analyses.
+* De vraag "Heb je dit collegejaar begeleiding gehad?", omdat de antwoordmogelijkheden afwijken van de standaard Likertschaal. 
+
+### Data opschoning
+Het brondata benchmarkbestand is opgeschoond door bovenstaande exclusiecriteria hierop los te laten. Daarnaast zijn ook alle verschillende typen missende velden (waarden -1 t/m -9) vervangen door 'NA'. Voor meer informatie over de verschillende typen missende velden, zie de door studiekeuze123 gepubliceerde Bestandsbeschrijving. 
+
+## Significanties
