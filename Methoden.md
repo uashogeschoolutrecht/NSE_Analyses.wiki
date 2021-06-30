@@ -10,4 +10,15 @@ De volgende exclusiecriteria zijn gehanteerd:
 ### Data opschoning
 Het brondata benchmarkbestand is opgeschoond door bovenstaande exclusiecriteria hierop los te laten. Daarnaast zijn ook alle verschillende typen missende velden (waarden -1 t/m -9) vervangen door 'NA'. Voor meer informatie over de verschillende typen missende velden, zie de door studiekeuze123 gepubliceerde Bestandsbeschrijving. 
 
-## Significanties
+## Significantie toetsing
+Verschillende niveaus van granulariteit: hoger onderwijstype, vorm en croho
+Vergelijkingsgroep: Hogeschool Utrecht tegen benchmark
+Type t-Test: onafhankelijke Welch gewogen inclusief bootstrapping
+Correctie voor multiple testing via FDR-variant Benjamini-Yekutieli (BY) 
+Performance
+
+## Prioriteitenmatrix
+Is nog in ontwikkeling, en methoden zijn nog niet definitief.
+
+## Technische details
+Alle bovenstaande stappen zijn uitgevoerd in [R](https://www.r-project.org/), versie 4.0.5. 
