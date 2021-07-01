@@ -17,15 +17,16 @@ Verschillende niveaus van granulariteit: hoger onderwijstype, vorm en croho
 Vergelijkingsgroep: Hogeschool Utrecht tegen benchmark
 
 ### Beschrijvende data analyse
+
 Uitleg weegfactor > [Weegfactor & Normalisatie](https://github.com/uashogeschoolutrecht/NSE_Analyses/wiki/Methoden-weegfactor-&-normalisatie)
-Berekenen gemiddelden
-Berekenen N
+Berekenen gewogen gemiddelden
+Berekenen N (let op: gewogen N is gelijk aan ongewogen N, want hier is voor genormaliseerd! Zie ook [Weegfactor & Normalisatie](https://github.com/uashogeschoolutrecht/NSE_Analyses/wiki/Methoden-weegfactor-&-normalisatie) voor een verdiepende uitleg hierover. 
 
 ### Significantie toetsing
 De significantie test zoals wij die hebben gebruikt is in de basis het vergelijken van twee groepen met elkaar. De basis hypothese (H0) die gebruikt is, is: "Zijn de gemiddelden van de twee groepen gelijk aan elkaar"? Het vergelijken van groepen is altijd een groep met studenten die studeren aan de HU (de HU-groep) met een vergelijkingsgroep (benchmark). Er zijn twee verschillende benchmarks gebruikt, namelijk:
 1. Randstand 6 grootste Hogescholen (R6). Dit zijn de volgende instellingen: Hogeschool van Amsterdam, De Haagse Hogeschool, Hogeschool INHOLLAND, Hogeschool Leiden en Hogeschool Rotterdam. 
 2. Alle hoger onderwijs instellingen.
-Beiden benchmark-groepen zijn zonder de Hogeschool Utrecht (hiermee wordt vergeleken). 
+> Let op: beiden benchmark-groepen zijn zonder de Hogeschool Utrecht (hiermee wordt natuurlijk vergeleken!). 
 
 Type t-Test: onafhankelijke Welch gewogen inclusief bootstrapping
 Correctie voor multiple testing via FDR-variant Benjamini-Yekutieli (BY) 
@@ -35,4 +36,4 @@ Omgaan met performance problematiek
 Is nog in ontwikkeling; methoden zijn nog niet definitief.
 
 ## Technische details
-Alle bovenstaande stappen zijn uitgevoerd in [R](https://www.r-project.org/), versie 4.0.5. 
+Alle bovenstaande stappen zijn uitgevoerd in [R](https://www.r-project.org/), versie 4.0.5, binnen RStudio 1.4.1106. Berekeningen zijn gedraaid op de  [online onderzoeksomgeving van de Hogeschool Utrecht](https://datascience.hu.nl/): de High Performance Cloud (HPC) omgeving gehost door SURFsara. 
