@@ -17,7 +17,7 @@ Verschillende niveaus van granulariteit: hoger onderwijstype, vorm en croho
 Vergelijkingsgroep: Hogeschool Utrecht tegen benchmark
 
 ### Beschrijvende data analyse
-Uitleg weegfactor
+Uitleg weegfactor > [Weegfactor & Normalisatie](https://github.com/uashogeschoolutrecht/NSE_Analyses/wiki/Methoden-weegfactor-&-normalisatie)
 Berekenen gemiddelden
 Berekenen N
 
