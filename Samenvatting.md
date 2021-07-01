@@ -1,6 +1,7 @@
 Het Team Data & Analytics van de Hogeschool Utrecht (HU) heeft voor het jaar 2021 een tweetal analyses uitgevoerd ter verrijking van de algemene statistieken die volgen uit de NSE data (d.w.z. aantal respondenten en gemiddelden). De onderzoeksvragen die hierbij centraal stonden zijn 
-"Op welke thema's doet mijn opleiding het nu beter of minder goed dan vergelijkbare opleidingen bij andere instellingen?", en 
-"Welke thema's dragen bij aan de  tevredenheid van een student van zijn/haar opleiding?"
+
+**"Op welke thema's doet mijn opleiding het nu beter of minder goed dan vergelijkbare opleidingen bij andere instellingen?"**, en
+**"Welke thema's dragen bij aan de  tevredenheid van een student van zijn/haar opleiding?"**
 
 De twee analyses die deze onderzoeksvragen hebben proberen te beantwoorden zijn:
 * Significantie toetsing
