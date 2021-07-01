@@ -25,6 +25,7 @@ Berekenen N
 De significantie test zoals wij die hebben gebruikt is in de basis het vergelijken van twee groepen met elkaar. De basis hypothese (H0) die gebruikt is, is: "Zijn de gemiddelden van de twee groepen gelijk aan elkaar"? Het vergelijken van groepen is altijd een groep met studenten die studeren aan de HU (de HU-groep) met een vergelijkingsgroep (benchmark). Er zijn twee verschillende benchmarks gebruikt, namelijk:
 1. Randstand 6 grootste Hogescholen (R6). Dit zijn de volgende instellingen: Hogeschool van Amsterdam, De Haagse Hogeschool, Hogeschool INHOLLAND, Hogeschool Leiden en Hogeschool Rotterdam. 
 2. Alle hoger onderwijs instellingen.
+Beiden benchmark-groepen zijn zonder de Hogeschool Utrecht (hiermee wordt vergeleken). 
 
 Type t-Test: onafhankelijke Welch gewogen inclusief bootstrapping
 Correctie voor multiple testing via FDR-variant Benjamini-Yekutieli (BY) 
