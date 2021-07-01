@@ -10,13 +10,25 @@ De volgende exclusiecriteria zijn gehanteerd:
 ### Data opschoning
 Het brondata benchmarkbestand is opgeschoond door bovenstaande exclusiecriteria hierop los te laten. Daarnaast zijn ook alle verschillende typen missende velden (waarden -1 t/m -9) vervangen door 'NA'. Voor meer informatie over de verschillende typen missende velden, zie de door studiekeuze123 gepubliceerde Bestandsbeschrijving. 
 
-## Significantie toetsing
+## Data analyse
+### Definitie subgroepen
 Gebruiken van CrohoActueel: ook het waarom benoemen
 Verschillende niveaus van granulariteit: hoger onderwijstype, vorm en croho
 Vergelijkingsgroep: Hogeschool Utrecht tegen benchmark
+
+### Beschrijvende data analyse
+Uitleg weegfactor
+Berekenen gemiddelden
+Berekenen N
+
+### Significantie toetsing
+De significantie test zoals wij die hebben gebruikt is in de basis het vergelijken van twee groepen met elkaar. De basis hypothese (H0) die gebruikt is, is: "Zijn de gemiddelden van de twee groepen gelijk aan elkaar"? Het vergelijken van groepen is altijd een groep met studenten die studeren aan de HU (de HU-groep) met een vergelijkingsgroep (benchmark). Er zijn twee verschillende benchmarks gebruikt, namelijk:
+1. Randstand 6 grootste Hogescholen (R6). Dit zijn de volgende instellingen: Hogeschool van Amsterdam, De Haagse Hogeschool, Hogeschool INHOLLAND, Hogeschool Leiden en Hogeschool Rotterdam. 
+2. Alle hoger onderwijs instellingen.
+
 Type t-Test: onafhankelijke Welch gewogen inclusief bootstrapping
 Correctie voor multiple testing via FDR-variant Benjamini-Yekutieli (BY) 
-Performance
+Omgaan met performance problematiek
 
 ## Prioriteitenmatrix
 Is nog in ontwikkeling; methoden zijn nog niet definitief.
