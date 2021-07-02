@@ -4,7 +4,7 @@ Als brondata gebruiken we het benchmarkbestand van de [Nationale Studenten Enqu√
 
 ### Algemene exclusiecriteria
 De volgende exclusiecriteria zijn gehanteerd:
-* Alle studenten die studeren bij een universiteit: deze zijn out-of-scope voor onze NSE analyses.
+* Alle studenten die studeren bij een universiteit (SoortHo = 2): deze zijn out-of-scope voor onze NSE analyses.
 * De vraag "Heb je dit collegejaar begeleiding gehad?", omdat de antwoordmogelijkheden afwijken van de standaard Likertschaal. 
 
 ### Data opschoning
@@ -12,7 +12,14 @@ Het brondata benchmarkbestand is opgeschoond door bovenstaande exclusiecriteria 
 
 ## Data analyse
 ### Definitie subgroepen
-Gebruiken van CrohoActueel: ook het waarom benoemen
+Voor analyse van het NSE benchmarkbestand zijn de volgende kolommen gebruikt om data te selecteren:
+* Weegfactor: Decimaal getal tussen 0 en 10 die de weging van een specifieke respondent (student) weergeeft.
+* BrinNaamActueel: Naam van de instelling zoals nu op dit moment in gebruik is. 
+* CrohoActueel: Naam van de opleiding zoals nu op dit moment in gebruik is. 
+* BaMa: Het type hoger onderwijs (1 = Bachelor, 2 = Master, 3 = Associate Degree)
+* Opleidingsvorm3: De vorm/variant van een opleiding (1 = voltijd, 2 = deeltijd, 3 = duaal) 
+* Alle NSE vragenlijst kolommen (d.w.z. kolom 28 t/m kolom 84) met in elke kolom een getal 1, 2, 3, 4 of 5.
+
 Verschillende niveaus van granulariteit: hoger onderwijstype, vorm en croho
 Vergelijkingsgroep: Hogeschool Utrecht tegen benchmark
 
