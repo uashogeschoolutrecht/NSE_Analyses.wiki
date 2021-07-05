@@ -48,14 +48,14 @@ Voor de tweede benchmark, de AL groep, is het gewogen gemiddelde 3.54 (met een N
 > Let op dat op dit moment alleen beschreven kan worden wat er gevonden is. Conclusies kunnen hier nog niet aan verbonden worden, want de verschillen tussen deze groepen kunnen ook gebaseerd zijn op toeval. Om dit te bepalen dient een significantie toetsing uitgevoerd te worden. 
 
 ### Significantie toetsing
-Significantie toetsing is in de basis het vergelijken van twee groepen met elkaar, en berekenen of er een statistisch verschil bestaat tussen de groepsgemiddelden. De basis hypothese (H0) die gebruikt is, is: "Zijn de gemiddelden van de twee groepen gelijk aan elkaar"? 
+Significantie toetsing is in de basis het vergelijken van twee groepen met elkaar, en berekenen of er een statistisch verschil bestaat tussen de groepsgemiddelden. De basis hypothese (H0) die gebruikt is, is: "Zijn de gemiddelden van de twee groepen gelijk aan elkaar"? Om dit te vergelijken is een een onafhankelijke en gewogen Welch t-Test met bootstrapping gebruikt. De criteria 
 
 Aanname dat Likertdata semi-normaal verdeeld is. 
 
 Aangeven dat er geen vergelijking wordt gedaan met vorige NSE jaarscores, dit vanwege de trendbreuk. 
 
 
-5. Als aan de juiste criteria voldaan wordt, dan wordt de HU groep vergeleken met de R6 groep via een onafhankelijke en gewogen Welch t-Test met bootstrapping. Daarnaast wordt de HU groep via deze zelfde test ook vergeleken met de AL groep.
+5. Als aan de juiste criteria voldaan wordt, dan wordt de HU groep vergeleken met de R6 groep via  Daarnaast wordt de HU groep via deze zelfde test ook vergeleken met de AL groep.
 
 Uitleg weegfactor > [Weegfactor & Normalisatie](https://github.com/uashogeschoolutrecht/NSE_Analyses/wiki/Methoden-weegfactor-&-normalisatie)
 Berekenen gewogen gemiddelden
