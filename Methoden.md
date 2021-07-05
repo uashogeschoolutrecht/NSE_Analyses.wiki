@@ -11,7 +11,7 @@ De volgende exclusiecriteria zijn gehanteerd:
 * De vraag "Heb je dit collegejaar begeleiding gehad?", omdat de antwoordmogelijkheden afwijken van de standaard Likertschaal. 
 
 ### Data opschoning
-Het brondata benchmarkbestand is opgeschoond door bovenstaande exclusiecriteria hierop los te laten. Daarnaast zijn ook alle verschillende typen missende velden (waarden -1 t/m -9) vervangen door 'not available' (`NA`). Voor meer informatie over de verschillende typen missende velden, zie de door studiekeuze123 gepubliceerde Bestandsbeschrijving. 
+Het brondata benchmarkbestand is opgeschoond door bovenstaande exclusiecriteria hierop los te laten. Daarnaast zijn ook alle verschillende typen missende velden (waarden -1 t/m -9) vervangen door 'not available' ([`NA`](https://www.statmethods.net/input/missingdata.html)). Voor meer informatie over de verschillende typen missende velden, zie de door studiekeuze123 gepubliceerde Bestandsbeschrijving. 
 
 ## Data analyse
 ### Data selectie
@@ -41,32 +41,34 @@ Voor elke dwarsdoorsnede _[bijv. CrohoNaamActueel = B HBO-ICT, Opleidingsvorm3 =
 Voor elke hierboven beschreven dwarsdoorsnede _[bijv. CrohoNaamActueel = B HBO-ICT, Opleidingsvorm3 = 1, BaMa = 1, Vraag = 'DOCENTEN_01']_ wordt nu in een drietal stappen beschrijvende statistieken berekend:
 1. Berekenen groepsgrootte (N) per groep. Voor elk van de drie groepen (HU, R6, AL) behorende bij de dwarsdoorsnede wordt het aantal studenten dat een antwoord heeft gegeven op de vraag geteld. 
 Let op: wij tellen hier de ongewogen N, maar de gewogen N is gelijk aan ongewogen N, want hier is voor genormaliseerd! Zie ook [Weegfactor & Normalisatie]
-2. Berekenen gemiddelden. Voor elke groep wordt met behulp van de R functie [`weighted mean`](https://www.rdocumentation.org/packages/stats/versions/3.6.2/topics/weighted.mean) het gewogen gemiddelde voor elke groep (HU, R6, AL) berekend. Deze functie normaliseert de meegegeven gewichten per groep op een gemiddelde van 1. 
+2. Berekenen gemiddelden. Voor elke groep wordt met behulp van de R functie [`weighted_mean`](https://www.rdocumentation.org/packages/stats/versions/3.6.2/topics/weighted.mean) het gewogen gemiddelde voor elke groep (HU, R6, AL) berekend. Deze functie normaliseert de meegegeven gewichten per groep op een gemiddelde van 1. 
 3. Berekenen verschil in gemiddelden (delta) tussen HU en R6, en HU en AL. Dit is simpelweg het aftrekken van de bij punt 2 berekende gemiddelden van elkaar: HU - R6, en HU - AL. 
 Met bovenstaande beschrijvende waarden weten we voor elke dwarsdoorsnede het gemiddelde per groep. In de hierboven gebruikte dwarsdoorsnede van _[bijv. CrohoNaamActueel = B HBO-ICT, Opleidingsvorm3 = 1, BaMa = 1, Vraag = 'DOCENTEN_01']_ vinden we bijvoorbeeld dat het gewogen gemiddelde voor de HU groep 3.78 is (met N = 623 studenten), en die van de R6 is 3.27 (met N = 1341 studenten). De delta HU-R6 is daarmee 3.78 - 3.27 = 0.51. 
 Voor de tweede benchmark, de AL groep, is het gewogen gemiddelde 3.54 (met een N = 4720 studenten), en de delta is 0.24. Het gemiddelde gegeven antwoord van studenten op de Hogeschool Utrecht aan de bachelor opleiding HBO-ICT (voltijd) op de stellingsvraag "De docenten zijn betrokken bij de studenten" is dus 3.78, en deze lijkt op het oog hoger dan zowel studenten aan de vergelijkbare opleiding in de grote randstad hogescholen (3.27) als in alle hogescholen (3.54). 
 > Let op dat op dit moment alleen beschreven kan worden wat er gevonden is. Conclusies kunnen hier nog niet aan verbonden worden, want de verschillen tussen deze groepen kunnen ook gebaseerd zijn op toeval. Om dit te bepalen dient een significantie toetsing uitgevoerd te worden. 
 
 ### Significantie toetsing
-Significantie toetsing is in de basis het vergelijken van twee groepen met elkaar, en berekenen of er een statistisch verschil bestaat tussen de groepsgemiddelden. De basis hypothese (H0) die gebruikt is, is: "Zijn de gemiddelden van de twee groepen gelijk aan elkaar"? Om dit te vergelijken is een een onafhankelijke en gewogen Welch t-Test met bootstrapping gebruikt. De criteria 
+Significantie toetsing is in de basis het vergelijken van twee groepen met elkaar, en berekenen of er een statistisch verschil bestaat tussen de groepsgemiddelden. De basis hypothese (H0) die gebruikt is, is: "Zijn de gemiddelden van de twee groepen gelijk aan elkaar"? Om dit te vergelijken is een een onafhankelijke en gewogen Welch t-Test met bootstrapping gebruikt via de functie [`wtd.t.test`](https://www.rdocumentation.org/packages/weights/versions/1.0.4/topics/wtd.t.test). De criteria voor deze specifieke t-Test zijn:
+* Normaal verdeelde data: met Likert data wordt niet strikt genomen niet aan voldaan en door het gebruik van een parametrische toets (Welch t-Test) zou dit tot vals positieve uitkomsten kunnen leiden. Echter leidt het gebruik van een parametrische toets ten opzicht van non-parametrisch (bijv. Mann-Whitney-Wilcoxon) niet tot andere resultaten ([bron](https://scholarworks.umass.edu/pare/vol15/iss1/11/)). 
+* Ten minste N > 5 in elk van de vergelijkingsgroepen. Een kleinere groepsgrootte is theoretisch mogelijk, maar dit heeft geen enkele statistische relevantie.
+* Gewichten zijn vragenlijstgewichten die corrigeren voor responspercentage verschillen. De bootstrapping methode neemt deze type gewichten in beschouwing. 
 
-Aanname dat Likertdata semi-normaal verdeeld is. 
+Daarnaast hanteren wij opnieuw normalisatie van de weegfactorgemiddelden per groep. Dit kan via de parameter `mean1 = TRUE` van de [`wtd.t.test`](https://www.rdocumentation.org/packages/weights/versions/1.0.4/topics/wtd.t.test) functie. Voor een compleet overzicht van alle parameter-waarden, zie het R Significantie berekening notebook ([hier](https://github.com/uashogeschoolutrecht/NSE_Analyses)). 
 
-Aangeven dat er geen vergelijking wordt gedaan met vorige NSE jaarscores, dit vanwege de trendbreuk. 
+Voor elke dwarsdoorsnede waarvoor aan de bovenstaande criteria voldaan wordt, wordt de HU groep vergeleken met de R6 groep middels de t-Test en wordt de p waarde genoteerd. Daarnaast wordt de HU groep via deze zelfde test ook vergeleken met de AL groep. De p waarde geeft de waarschijnlijkheid weer dat de nulhypothese (H0) correct is. In andere woorden: als p = 0.40, dan is de waarschijnlijkheid dat twee groepen statistisch gezien gelijk aan elkaar zijn 0.40. Elk verschil wat je toch observeert tussen deze twee groepsgemiddelden is toevallig. 
 
+Op het niveau van 1 croho-vorm-typeHO combinatie (een dwarsdoorsnede op de laagste granulariteit) worden in totaal voor 56 NSE vragen getoetst. Deze toetsing wordt gedaan voor twee verschillende benchmarks. Op het niveau van 1 croho-vorm-typeHO combinatie zijn er dus 56 x 2 = 112 nulhypotheses die getest worden (sommige middels deel-vragen), namelijk voor elk van deze NSE vragen is de nul-hypothese: "Het gemiddelde antwoord van HU studenten voor deze vraag is gelijk aan die van de benchmark groep studenten". Daarnaast wordt dit voor elke croho-vorm-typeHO combinatie uitgevoerd, resulterende in een zeer hoog aantal significantie toetsen. 
 
-5. Als aan de juiste criteria voldaan wordt, dan wordt de HU groep vergeleken met de R6 groep via  Daarnaast wordt de HU groep via deze zelfde test ook vergeleken met de AL groep.
+Het multiple testing probleem ontstaat doordat alle testen door 1 onderzoeksgroep wordt uitgevoerd, en niet bij de eindgebruiker ligt (de opleidingsmanagers). Op basis hiervan hebben wij besloten dat het niveau waarop gecorrigeerd moet worden voor multiple testing is op de kleinste granulariteit, namelijk: croho-vorm-typeHO combinatie. De argumentatie hiervoor is dat de voornamelijke doelgroep de opleidingsmanagers (croho) zijn; het is dus alsof elke opleidingsmanager (d.w.z. op niveau croho, waarbij vorm en typeHO al vastliggen) zijn eigen significantie-toetsing doet.
 
-Uitleg weegfactor > [Weegfactor & Normalisatie](https://github.com/uashogeschoolutrecht/NSE_Analyses/wiki/Methoden-weegfactor-&-normalisatie)
-Berekenen gewogen gemiddelden
-Berekenen N ((https://github.com/uashogeschoolutrecht/NSE_Analyses/wiki/Methoden-weegfactor-&-normalisatie) voor een verdiepende uitleg hierover. 
+Correctie voor deze multiple-testing vindt plaats via de
+[Benjamini-Hochberg FDR
+correctie](https://en.wikipedia.org/wiki/False_discovery_rate#Benjamini%E2%80%93Hochberg_procedure), en dan de Benjamini-Yekutieli (BY) variant. Deze variant controleert ook
+voor testen die mogelijk positief met elkaar gecorrigeerd zijn
+(bijvoorbeeld de verschillende docent-deelvragen). Zie ook
+[hier](https://projecteuclid.org/journals/annals-of-statistics/volume-29/issue-4/The-control-of-the-false-discovery-rate-in-multiple-testing/10.1214/aos/1013699998.full#:~:text=Abstract,many%20applied%20multiple%20testing%20problems.&text=For%20all%20other%20forms%20of,controls%20the%20false%20discovery%20rate.)
 
-
-Type t-Test: onafhankelijke Welch gewogen inclusief bootstrapping
-Correctie voor multiple testing via FDR-variant Benjamini-Yekutieli (BY) 
-Omgaan met performance problematiek
-
-Alpha van 0.05 (5%). 
+Uiteindelijk worden gecorrigeerde p waarden, gemiddelden en N per groep, en delta per dwarsdoorsnede weggeschreven in een .csv bestand. De uiteindelijke resultaatwaarden worden in ons interne HU netwerk weergeven in rapportages, waarbij een alpha van 0.05 (5%) wordt gehanteerd op de gecorrigeerde p waarden om significante verschillen te benadrukken.
 
 ## Prioriteitenmatrix
 Is nog in ontwikkeling; methoden zijn nog niet definitief.
