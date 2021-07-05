@@ -1,6 +1,9 @@
 ## Algemene methoden
 ### Beschrijving data
-Als brondata gebruiken we het openbare [NSE Benchmarkbestand 2021](https://www.studiekeuze123.nl/nse-instellingen/nationale-studenten-enquete-2021-resultaten-bekend) van de [Nationale Studenten Enquête voor Instellingen (NSE)](https://www.studiekeuze123.nl/nse-instellingen), zoals voorzien door studiekeuze123.nl. Voor deze jaarlijks terugkerende enquête zijn alle studenten die studeren aan een Nederlandse Hoger Onderwijs Instelling uitgenodigd en in het benchmarkbestand bevinden zich alle studenten die aan minstens 1 vraag hebben deelgenomen. De vragenlijst bestaat uit 57 vragen waarvan 55 met elk 5 Likertschaal antwoordmogelijkheden: 1-zeer ontevreden tot 5-zeer tevreden, waarbij antwoord 3 neutraal is. Eén vraag ("Hoe ervaar je de studiedruk?") heeft afwijkende Likertschaal antwoordmogelijkheden, namelijk: 1-veel te hoog tot 5-veel te laag, waarbij antwoord 3 'precies goed' is. Eén enkele vraag ("Heb je dit collegejaar begeleiding gehad?") bestaat uit twee antwoordmogelijkheden: 1-Ja/2-Nee. 
+Als brondata gebruiken we het openbare [NSE Benchmarkbestand 2021](https://www.studiekeuze123.nl/nse-instellingen/nationale-studenten-enquete-2021-resultaten-bekend) van de [Nationale Studenten Enquête voor Instellingen (NSE)](https://www.studiekeuze123.nl/nse-instellingen), zoals voorzien door studiekeuze123.nl. Voor deze jaarlijks terugkerende enquête zijn alle studenten die studeren aan een Nederlandse Hoger Onderwijs Instelling uitgenodigd en in het benchmarkbestand bevinden zich alle studenten die aan minstens 1 vraag hebben deelgenomen. 
+> NB: In het jaar 2021 is de vragenlijst vernieuwd met kortere en/of andere vraagformuleringen. Hierdoor is er een trendbreuk met "oude" NSE vragen (afnamejaar 2018). 
+
+De vragenlijst bestaat uit 57 vragen waarvan 55 met elk 5 Likertschaal antwoordmogelijkheden: 1-zeer ontevreden tot 5-zeer tevreden, waarbij antwoord 3 neutraal is. Eén vraag ("Hoe ervaar je de studiedruk?") heeft afwijkende Likertschaal antwoordmogelijkheden, namelijk: 1-veel te hoog tot 5-veel te laag, waarbij antwoord 3 'precies goed' is. Eén enkele vraag ("Heb je dit collegejaar begeleiding gehad?") bestaat uit twee antwoordmogelijkheden: 1-Ja/2-Nee. 
 
 ### Algemene exclusiecriteria
 De volgende exclusiecriteria zijn gehanteerd:
@@ -12,7 +15,7 @@ Het brondata benchmarkbestand is opgeschoond door bovenstaande exclusiecriteria 
 
 ## Data analyse
 ### Data selectie
-Voor analyse van het NSE benchmarkbestand zijn de volgende kolommen gebruikt om data te selecteren:
+Voor het uitvoeren van beschrijvende en aanvullende data analyse is herkenbaarheid van de cijfers het uitgangspunt. Met dit in het achterhoofd zijn voor de analyse van het NSE benchmarkbestand de volgende kolommen gebruikt in de data selectien:
 * `Weegfactor`: Decimaal getal tussen 0 en 4 die de weging van een specifieke respondent (student) weergeeft gebaseerd op BrinActueel en CrohoActueel. Voor een uitgebreide uitleg over het nut van een weegfactor, zie [hier](https://github.com/uashogeschoolutrecht/NSE_Analyses/wiki/Methoden-weegfactor-&-normalisatie).
 * `BrinNaamActueel`: Naam van de instelling zoals nu op dit moment in gebruik is. 
 * `CrohoActueel`: Naam van de opleiding zoals nu op dit moment in gebruik is. 
@@ -51,6 +54,8 @@ Berekenen N ((https://github.com/uashogeschoolutrecht/NSE_Analyses/wiki/Methoden
 ### Significantie toetsing
 Significantie toetsing is in de basis het vergelijken van twee groepen met elkaar, en berekenen of er een verschil bestaat tussen de groepsgemiddelden. De basis hypothese (H0) die gebruikt is, is: "Zijn de gemiddelden van de twee groepen gelijk aan elkaar"? Het vergelijken van groepen is altijd een groep met studenten die studeren aan de HU (de HU-groep) met een vergelijkingsgroep (benchmark). Er zijn twee verschillende benchmarks gebruikt, namelijk:
 Aanname dat Likertdata semi-normaal verdeeld is. 
+
+Aangeven dat er geen vergelijking wordt gedaan met vorige NSE jaarscores, dit vanwege de trendbreuk. 
 
 Type t-Test: onafhankelijke Welch gewogen inclusief bootstrapping
 Correctie voor multiple testing via FDR-variant Benjamini-Yekutieli (BY) 
