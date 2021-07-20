@@ -71,7 +71,44 @@ voor testen die mogelijk positief met elkaar gecorrigeerd zijn
 Uiteindelijk worden gecorrigeerde p waarden, gemiddelden en N per groep, en delta per dwarsdoorsnede weggeschreven in een .csv bestand. De uiteindelijke resultaatwaarden worden in ons interne HU netwerk weergeven in rapportages, waarbij een alpha van 0.05 (5%) wordt gehanteerd op de gecorrigeerde p waarden om significante verschillen te benadrukken.
 
 ## Prioriteitenmatrix
-Is nog in ontwikkeling; methoden zijn nog niet definitief.
+De prioriteitenmatrix is opgebouwd uit twee verschillende getallen per vraag: (1) **score** en (2) **relatieve bijdrage**. Op basis van deze twee waarden wordt de plek van een NSE vraag in de matrix bepaald. Bijvoorbeeld:
+![Voorbeeld prioriteitenmatrix](https://github.com/uashogeschoolutrecht/NSE_Analyses/blob/main/Voorbeeld_prioriteitenmatrix.png)
+
+De **score** van een vraag is de gemiddelde gewogen score gegeven door HU studenten. Om te corrigeren voor responsverschillen tussen croho's is nodig de weegfactor mee te nemen om het gewogen gemiddelde te bepalen, net zoals in de significantie-berekeningen is gedaan. 
+
+De **relatieve bijdrage** van een vraag is mate waarin de vraag bijdraagt aan de voorspelde vraag (in dit geval: "Hoe tevreden ben jij met je opleiding in het algemeen?"). Statistisch gezien is het de absolute of relatieve (%) bijdrage aan de R^2 van het voorspellingsmodel, waarbij je de voorspelde vraag Y probeert te modelleren met een aantal voorspellende vragen X. 
+
+Hier een voorbeeld:
+
+> Stel je hebt 6 vragen geselecteerd en probeert op basis van respons op die vragen de vraag te voorspellen "Hoe tevreden ben jij met je opleiding in het algemeen?". Stel het model (in dit geval: multiple lineaire regressie) geeft een R^2 = 0.60, dan betekent dit dat 60^% van de variantie die optreedt voor de vraag "Hoe tevreden ben jij met je opleiding in het algemeen?" verklaard kan worden door de 6 vragen in het model. Stel dat 1 van die vragen dan een relatieve bijdrage (%) = 20. Dan betekent dat 20% van die R^2 = 0.60 wordt bijgedragen door deze vraag. Vragen met een hogere relatieve bijdragen, hebben dus meer invloed op de uitkomstmaat. Kanttekening hierbij is, dat als de R^2 voor het model laag is, dat er waarschijnlijk belangrijke variabelen (d.w.z. vragen) ontbreken in het model. 
+
+In deze analyse is de rwa methode gebruikt om de relatieve bijdrage per vraag te berekenen.
+
+### De rwa methode
+De relative weight analysis (rwa) is een manier om in een multiple lineaire regressie de mate waarin elke variabele bijdraagt aan de voorspelde waarde uit te drukken in een gewicht. Als de voorspellende variabelen niet gecorreleerd zijn aan elkaar is een rwa niet nodig: in dat geval reken je simpelweg voor elke voorspellende variabelen met de voorspelde variabele de correlatie uit. Deze correlaties kun je dan omrekenen naar een relatieve bijdrage per voorspellende variabele. Echter, zodra er sprake is van multicollineariteit (correlaties tussen voorspellende variabelen) is deze methode niet betrouwbaar en dus onbruikbaar ([bron](https://www.researchgate.net/publication/220030359_A_Heuristic_Method_for_Estimating_the_Relative_Weight_of_Predictor_Variables_in_Multiple_Regression. )).
+
+In dit geval biedt een rwa uitkomst. In een rwa is namelijk een tussenstap ingebouwd waarin de set voorspellende variabelen omgerekend wordt naar [orthogonale](https://nl.wikipedia.org/wiki/Orthogonaal) variabelen. Dit is handig, want orthogonale variabelen zijn per definitie niet gecorreleerd. 
+
+Praktisch gezien zijn dit de volgende stappen:
+1. Kies welke variabele Y je wilt voorspellen, en welke variabelen X de voorspellenden zullen zijn. 
+2. Selecteer de juiste data (eventueel met weging indien nodig)
+3. Bereken bijdrage per variabele via de rwa functie, dit zijn specifiek de volgende stappen:
+    * Correlaties tussen X variabelen berekenen
+    * Correlaties tussen X en Y berekenen
+    * Orthogonale variabelen RX voor X berekenen
+    * Eigenvectoren R voor X berekenen
+    * Diagonaal matrix D berekenen
+    * Delta berekenen waarbij delta = wortel(D)
+    * Lambda berekenen: lambda = R*delta*transpose(R)
+    * Lambda^2 berekenen
+    * Beta berekenen: beta = lambda * R
+    * R^2 berekenen: R^2 = beta^2
+    * Gewicht (bijdrage) berekenen: gewicht = lambda^2 * beta^2
+    * Relatieve gewicht uitrekenen: gewicht / R^2 * 100
+
+Voor stap drie wordt de functie `rwa()` gebruikt in R. Meer informatie over deze functie is hier te vinden: https://github.com/martinctc/rwa
+
+[Is nog in ontwikkeling; methoden zijn nog niet definitief.]
 
 ## Technische details
 Alle bovenstaande stappen zijn uitgevoerd in [R](https://www.r-project.org/), versie 4.0.5, binnen RStudio 1.4.1106. Berekeningen zijn gedraaid op de  [online onderzoeksomgeving van de Hogeschool Utrecht](https://datascience.hu.nl/): de High Performance Cloud (HPC) omgeving gehost door SURFsara. 
