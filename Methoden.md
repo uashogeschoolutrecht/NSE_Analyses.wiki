@@ -71,7 +71,7 @@ voor testen die mogelijk positief met elkaar gecorrigeerd zijn
 Uiteindelijk worden gecorrigeerde p waarden, gemiddelden en N per groep, en delta per dwarsdoorsnede weggeschreven in een .csv bestand. De uiteindelijke resultaatwaarden worden in ons interne HU netwerk weergeven in rapportages, waarbij een alpha van 0.05 (5%) wordt gehanteerd op de gecorrigeerde p waarden om significante verschillen te benadrukken.
 
 ## Prioriteitenmatrix
-De prioriteitenmatrix is opgebouwd uit twee verschillende getallen per vraag: (1) **score** en (2) **relatieve bijdrage**. Op basis van deze twee waarden wordt de plek van een NSE vraag in de matrix bepaald. Bijvoorbeeld:
+Een prioriteitenmatrix is een manier van weergave waarin je in één oogopslag de thema's die prioriteit hebben kunt onderscheiden van thema's met minder prioriteit. Het is een matrix omdat thema's over twee assen (horizontale x-as en verticale y-as) worden weergegeven. De prioriteitenmatrix voor de NSE  is opgebouwd uit twee verschillende getallen per themavraag: (1) **score** en (2) **relatieve bijdrage**. Op basis van deze twee waarden wordt de plek van een NSE vraag in de matrix bepaald. Bijvoorbeeld voor alle croho's samen (HU totaal) ziet de prioriteitenmatrix er als volgt uit:
 ![Voorbeeld prioriteitenmatrix](https://github.com/uashogeschoolutrecht/NSE_Analyses/blob/main/Voorbeeld_prioriteitenmatrix.png)
 
 De **score** van een vraag is de gemiddelde gewogen score gegeven door HU studenten. Om te corrigeren voor responsverschillen tussen croho's is nodig de weegfactor mee te nemen om het gewogen gemiddelde te bepalen, net zoals in de significantie-berekeningen is gedaan. 
