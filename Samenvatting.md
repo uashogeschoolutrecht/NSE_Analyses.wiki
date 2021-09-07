@@ -9,3 +9,5 @@ De twee analyses die deze onderzoeksvragen hebben proberen te beantwoorden zijn:
 * Prioriteitenmatrix
 
 Bovenstaande analyses zijn uitgevoerd ter informatievoorziening van de HU intern, en zijn daarom ook specifiek ingericht met de Hogeschool Utrecht als focusinstelling. Voor de verbetering van onderwijs in het algemeen, transparantie en ook het aanmoedigen van een Datascience-community binnen het hoger onderwijs heeft de HU de broncodes behorende bij deze twee analyses openbaar gemaakt. Ondanks dat de analyses zich op de HU focussen zijn deze eenvoudig aan te passen en gebruiken door andere Nederlandse instellingen. Daarnaast zijn deze mogelijk ook interessant als naslagwerk. 
+
+Verder naar [Methoden](https://github.com/uashogeschoolutrecht/NSE_Analyses/wiki/Methoden)
