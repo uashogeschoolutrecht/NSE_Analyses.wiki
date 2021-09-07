@@ -71,12 +71,22 @@ voor testen die mogelijk positief met elkaar gecorrigeerd zijn
 Uiteindelijk worden gecorrigeerde p waarden, gemiddelden en N per groep, en delta per dwarsdoorsnede weggeschreven in een .csv bestand. De uiteindelijke resultaatwaarden worden in ons interne HU netwerk weergeven in rapportages, waarbij een alpha van 0.05 (5%) wordt gehanteerd op de gecorrigeerde p waarden om significante verschillen te benadrukken.
 
 ## Prioriteitenmatrix
-Een prioriteitenmatrix is een manier van weergave waarin je in één oogopslag de thema's die prioriteit hebben kunt onderscheiden van thema's met minder prioriteit. Het is een matrix omdat thema's over twee assen (horizontale x-as en verticale y-as) worden weergegeven. De prioriteitenmatrix voor de NSE  is opgebouwd uit twee verschillende getallen per themavraag: (1) **score** en (2) **relatieve bijdrage**. Op basis van deze twee waarden wordt de plek van een NSE vraag in de matrix bepaald. Bijvoorbeeld voor alle croho's samen (HU totaal) ziet de prioriteitenmatrix er als volgt uit:
-![Voorbeeld prioriteitenmatrix](https://github.com/uashogeschoolutrecht/NSE_Analyses/blob/main/Voorbeeld_prioriteitenmatrix.png)
+Een prioriteitenmatrix is een manier van weergave waarin je in één oogopslag de thema's die prioriteit hebben kunt onderscheiden van thema's met minder prioriteit. Het is een matrix omdat thema's over twee assen (horizontale x-as en verticale y-as) worden weergegeven. De prioriteitenmatrix voor de NSE  is opgebouwd uit twee verschillende getallen per themavraag: (1) **verschil score** en (2) **relatieve bijdrage**. Op basis van deze twee waarden wordt de plek van een NSE vraag in de matrix bepaald. Bijvoorbeeld voor alle croho's samen (HU totaal) ziet de prioriteitenmatrix er als volgt uit:
+![Voorbeeld prioriteitenmatrix](https://github.com/uashogeschoolutrecht/NSE_Analyses/blob/main/Voorbeeld_prioriteitenmatrix_HU_totaal.png)
 
-De **score** van een vraag is de gemiddelde gewogen score gegeven door HU studenten. Om te corrigeren voor responsverschillen tussen croho's is nodig de weegfactor mee te nemen om het gewogen gemiddelde te bepalen, net zoals in de significantie-berekeningen is gedaan. 
+Doordat de themavragen zich over twee assen verdelen zijn er vier kwadranten te onderscheiden waarin de thema's zich kunnen bevinden:
+1. PROFILEREN
+In dit kwadrant heeft een themavraag een positieve verschilscore (1) en een hoge relatieve bijdrage (2). Hiermee is dit thema een onderwerp waarop de geselecteerde CROHO zich profileert (de CROHO is op dit thema een voorbeeld voor vergelijkbare instelling met dezelfde opleiding). Kortom: het thema is van groot belang voor de tevredenheid van studenten, en tegelijkertijd wordt dit thema hoog gewaardeerd. 
+2. BEWAKEN
+In dit kwadrant heeft een themavraag een positieve verschilscore (1) en een lage relatieve bijdrage (2). Dit thema is dus van minder belang voor de algemene tevredenheid van een student: het is dus zaak dit te bewaken, maar prioriteit is hierop niet nodig. 
+3. VERBETEREN
+In dit kwadrant heeft een themavraag een negatieve verschilscore (1) en een lage relatieve bijdrage (2). Dit thema wordt dus slechter beoordeeld dan vergelijkbare opleidingen binnen de R6, maar tegelijkertijd draagt dit thema op dit moment weinig bij aan de algemene tevredenheid van de student. Het is daarmee wel belangrijk om te verbeteren, maar heeft geen prioriteit. 
+4. AANPAKKEN
+In dit kwadrant heeft een themavraag zowel een negatieve verschilscore (1) als een hoge relatieve bijdrage (2). Hiermee is dit een thema waarvoor direct aanpakken wordt geadviseerd (hoge prioriteit!): er is eenvoudig verbetering mogelijk (want vergelijkbare opleidingen uit de R6 worden beter beoordeeld op dit thema) en tegelijkertijd heeft dit thema veel impact voor de algemene tevredenheid van een student. 
 
-De **relatieve bijdrage** van een vraag is mate waarin de vraag bijdraagt aan de voorspelde vraag (in dit geval: "Hoe tevreden ben jij met je opleiding in het algemeen?"). Statistisch gezien is het de absolute of relatieve (%) bijdrage aan de R^2 van het voorspellingsmodel, waarbij je de voorspelde vraag Y probeert te modelleren met een aantal voorspellende vragen X. 
+De **verschil score** van een vraag is de gemiddelde gewogen score gegeven door HU studenten minus de gemiddelde score gegeven door studenten van dezelfde CROHO(s) aan instellingen binnen de R6. Om te corrigeren voor responsverschillen tussen croho's is de weegfactor meegenomen om het gewogen gemiddelde te bepalen, net zoals in de significantie-berekeningen is gedaan.  
+
+De **relatieve bijdrage** van een vraag is mate waarin de themavraag bijdraagt aan de voorspelde vraag (in dit geval: "Hoe tevreden ben jij met je opleiding in het algemeen?"). Statistisch gezien is het de relatieve (%) bijdrage aan de R^2 van het voorspellingsmodel, waarbij je de voorspelde vraag Y probeert te modelleren met een aantal voorspellende vragen X. 
 
 Hier een voorbeeld:
 
