@@ -75,15 +75,16 @@ Een prioriteitenmatrix is een manier van weergave waarin je in één oogopslag d
 ![Voorbeeld prioriteitenmatrix](https://github.com/uashogeschoolutrecht/NSE_Analyses/blob/main/Voorbeeld_prioriteitenmatrix_HU_totaal.png)
 
 Doordat de themavragen zich over twee assen verdelen zijn er vier kwadranten te onderscheiden waarin de thema's zich kunnen bevinden:
-1. PROFILEREN
-In dit kwadrant heeft een themavraag een positieve verschilscore (1) en een hoge relatieve bijdrage (2). Hiermee is dit thema een onderwerp waarop de geselecteerde CROHO zich profileert (de CROHO is op dit thema een voorbeeld voor vergelijkbare instelling met dezelfde opleiding). Kortom: het thema is van groot belang voor de tevredenheid van studenten, en tegelijkertijd wordt dit thema hoog gewaardeerd. 
-2. BEWAKEN
-In dit kwadrant heeft een themavraag een positieve verschilscore (1) en een lage relatieve bijdrage (2). Dit thema is dus van minder belang voor de algemene tevredenheid van een student: het is dus zaak dit te bewaken, maar prioriteit is hierop niet nodig. 
-3. VERBETEREN
-In dit kwadrant heeft een themavraag een negatieve verschilscore (1) en een lage relatieve bijdrage (2). Dit thema wordt dus slechter beoordeeld dan vergelijkbare opleidingen binnen de R6, maar tegelijkertijd draagt dit thema op dit moment weinig bij aan de algemene tevredenheid van de student. Het is daarmee wel belangrijk om te verbeteren, maar heeft geen prioriteit. 
-4. AANPAKKEN
-In dit kwadrant heeft een themavraag zowel een negatieve verschilscore (1) als een hoge relatieve bijdrage (2). Hiermee is dit een thema waarvoor direct aanpakken wordt geadviseerd (hoge prioriteit!): er is eenvoudig verbetering mogelijk (want vergelijkbare opleidingen uit de R6 worden beter beoordeeld op dit thema) en tegelijkertijd heeft dit thema veel impact voor de algemene tevredenheid van een student. 
+### 1. PROFILEREN
+In dit kwadrant heeft een themavraag een positieve **verschil score** en een hoge **relatieve bijdrage**. Hiermee is dit thema een onderwerp waarop de geselecteerde CROHO zich profileert (de CROHO is op dit thema een voorbeeld voor vergelijkbare instelling met dezelfde opleiding). Kortom: het thema is van groot belang voor de tevredenheid van studenten, en tegelijkertijd wordt dit thema hoog gewaardeerd. 
+### 2. BEWAKEN
+In dit kwadrant heeft een themavraag een positieve **verschil score** en een lage **relatieve bijdrage**. Dit thema is dus van minder belang voor de algemene tevredenheid van een student: het is dus zaak dit te bewaken, maar prioriteit is hierop niet nodig. 
+### 3. VERBETEREN
+In dit kwadrant heeft een themavraag een negatieve **verschil score** en een lage **relatieve bijdrage**. Dit thema wordt dus slechter beoordeeld dan vergelijkbare opleidingen binnen de R6, maar tegelijkertijd draagt dit thema op dit moment weinig bij aan de algemene tevredenheid van de student. Het is daarmee wel belangrijk om te verbeteren, maar heeft geen prioriteit. 
+### 4. AANPAKKEN
+In dit kwadrant heeft een themavraag zowel een negatieve **verschil score** als een hoge **relatieve bijdrage**. Hiermee is dit een thema waarvoor direct aanpakken wordt geadviseerd (hoge prioriteit!): er is eenvoudig verbetering mogelijk (want vergelijkbare opleidingen uit de R6 worden beter beoordeeld op dit thema) en tegelijkertijd heeft dit thema veel impact voor de algemene tevredenheid van een student. 
 
+Om de prioriteitenmatrix te kunnen opstellen worden zoals gezegd twee meetwaarden gebruikt. Dit zijn de verschil score en de relatieve bijdrage:
 De **verschil score** van een vraag is de gemiddelde gewogen score gegeven door HU studenten minus de gemiddelde score gegeven door studenten van dezelfde CROHO(s) aan instellingen binnen de R6. Om te corrigeren voor responsverschillen tussen croho's is de weegfactor meegenomen om het gewogen gemiddelde te bepalen, net zoals in de significantie-berekeningen is gedaan.  
 
 De **relatieve bijdrage** van een vraag is mate waarin de themavraag bijdraagt aan de voorspelde vraag (in dit geval: "Hoe tevreden ben jij met je opleiding in het algemeen?"). Statistisch gezien is het de relatieve (%) bijdrage aan de R^2 van het voorspellingsmodel, waarbij je de voorspelde vraag Y probeert te modelleren met een aantal voorspellende vragen X. 
