@@ -13,8 +13,7 @@ De volgende exclusiecriteria zijn gehanteerd:
 ### Data opschoning
 Het brondata benchmarkbestand is opgeschoond door bovenstaande exclusiecriteria hierop los te laten. Daarnaast zijn ook alle verschillende typen missende velden (waarden -1 t/m -9) vervangen door 'not available' ([`NA`](https://www.statmethods.net/input/missingdata.html)). Voor meer informatie over de verschillende typen missende velden, zie de door studiekeuze123 gepubliceerde Bestandsbeschrijving. 
 
-## Data analyse
-### Data selectie
+## Data selectie
 Voor het uitvoeren van beschrijvende en aanvullende data analyse is herkenbaarheid van de cijfers het uitgangspunt. Met dit in het achterhoofd zijn voor de analyse van het NSE benchmarkbestand de volgende kolommen gebruikt in de data selectien:
 * `Weegfactor`: Decimaal getal tussen 0 en 4 die de weging van een specifieke respondent (student) weergeeft gebaseerd op BrinActueel en CrohoActueel. Voor een uitgebreide uitleg over het nut van een weegfactor, zie [hier](https://github.com/uashogeschoolutrecht/NSE_Analyses/wiki/Methoden-weegfactor-&-normalisatie).
 * `BrinNaamActueel`: Naam van de instelling zoals nu op dit moment in gebruik is. 
@@ -32,6 +31,7 @@ Voor de Hogeschool Utrecht zijn twee verschillende vergelijkingsgroepen (benchma
 ### Granulariteit
 Om te voldoen aan alle verschillende business vragen vanuit de Hogeschool is besloten om over verschillende dwarsdoorsnedes deze data analyse uit te voeren. De verschillende dwarsdoorsnedes (d.w.z. niveaus van granulariteit) zijn: hoger onderwijstype, vorm en croho. Het hoogste granulariteit niveau is daarmee dus een instelling in zijn totaliteit (alle croho's samen) voor alle typen hogen onderwijs en alle vormen. De laagste granulariteit is 1 croho, voor 1 type onderwijs en 1 vorm. 
 
+##Significantie toetsing
 ### Verzamelen analyse data
 Voor elke dwarsdoorsnede _[bijv. CrohoNaamActueel = B HBO-ICT, Opleidingsvorm3 = 1, BaMa = 1, Vraag = 'DOCENTEN_01']_  wordt een tweetal stappen doorlopen om de data bij elkaar te verzamelen, ter voorbereiding van de volgende analyse-stappen. Deze data-verzamel stappen zijn:
 1. Bij elkaar zoeken van data voor elke vergelijkingsgroep. De vergelijkingsgroepen zijn in het geval van de Hogeschool Utrecht 3 groepen, namelijk één groep voor HU-studenten, en twee groepen voor de benchmarks, d.w.z. R6-studenten en studenten van alle hogescholen). Dit gebeurt op basis van de gewenste dwarsdoorsnede. In het voorbeeld _[bijv. CrohoNaamActueel = B HBO-ICT, Opleidingsvorm3 = 1, BaMa = 1, Vraag = 'DOCENTEN_01']_ wordt dus voor de HU-studenten groep de data van alle studenten bij elkaar gevonden die aan deze specifieke criteria voldoen, en ook een antwoord hebben gegeven op deze specifieke vraag (DOCENTEN_01). Voor de vergelijkingsgroep R6 gaan we dus op zoek naar alle studenten die deze specifieke opleiding B HBO-ICT doen, in voltijd (Opleidingsvorm3 = 1) en in de bachelorfase zitten, binnen de R6 hogescholen (mits die deze opleiding aanbieden), én een antwoord hebben gegeven op de vraag DOCENTEN_01. Hetzelfde gebeurt voor de vergelijkingsgroep AL, maar dan worden alle hogescholen geïncludeerd. 
@@ -93,14 +93,44 @@ Hier een voorbeeld:
 
 > Stel je hebt 6 vragen geselecteerd en probeert op basis van respons op die vragen de vraag te voorspellen "Hoe tevreden ben jij met je opleiding in het algemeen?". Stel het model (in dit geval: multiple lineaire regressie) geeft een R^2 = 0.60, dan betekent dit dat 60^% van de variantie die optreedt voor de vraag "Hoe tevreden ben jij met je opleiding in het algemeen?" verklaard kan worden door de 6 vragen in het model. Stel dat 1 van die vragen dan een relatieve bijdrage (%) = 20. Dan betekent dat 20% van die R^2 = 0.60 wordt bijgedragen door deze vraag. Vragen met een hogere relatieve bijdragen, hebben dus meer invloed op de uitkomstmaat. Kanttekening hierbij is, dat als de R^2 voor het model laag is, dat er waarschijnlijk belangrijke variabelen (d.w.z. vragen) ontbreken in het model. 
 
-In deze analyse is de rwa methode gebruikt om de relatieve bijdrage per vraag te berekenen.
+In deze analyse is de rwa methode gebruikt om de relatieve bijdrage per vraag te berekenen. Deze wordt verderop verder toegelicht.
+
+### Data selectie
+Voor de prioriteitenmatrix zullen de volgende vragen als uitkomst- en voorspellende variabelen gebruikt worden:
+
+Uitkomst variabele: 
+* TEVREDENHEIDALGEMEEN_01 ("Hoe tevreden ben jij met je opleiding in het algemeen?")
+
+Voorspellende variabelen: 
+* TEVREDENHEIDALGEMEEN_02 ("Hoe tevreden ben je over de volgende aspecten van je opleiding? De inhoud van de opleiding"), 
+* TEVREDENHEIDALGEMEEN_03 ("Hoe tevreden ben je over de volgende aspecten van je opleiding? De verworven algemene vaardigheden binnen je opleiding"), 
+* TEVREDENHEIDALGEMEEN_06 ("Hoe tevreden ben je over de volgende aspecten van je opleiding? De docenten van de opleiding"), 
+* TEVREDENHEIDALGEMEEN_07 ("Hoe tevreden ben je over de volgende aspecten van je opleiding? De informatie vanuit je opleiding"), 
+* TEVREDENHEIDALGEMEEN_08 ("Hoe tevreden ben je over de volgende aspecten van je opleiding? De studiefaciliteiten van je opleiding"), 
+* TEVREDENHEIDALGEMEEN_09 ("Hoe tevreden ben je over de volgende aspecten van je opleiding? Toetsing en beoordeling"), 
+* TEVREDENHEIDALGEMEEN_10 ("Hoe tevreden ben je over de volgende aspecten van je opleiding? De studeerbaarheid van je opleiding") , 
+* TEVREDENHEIDALGEMEEN_12 ("Hoe tevreden ben je over de volgende aspecten van je opleiding? De sfeer van je opleiding")
+
+Deze specifieke vragen als uitkomst en voorspellende variabelen zijn in overleg met stakeholders van de HU Dienst OO&S besloten. Vraag TEVREDENHEIDALGEMEEN_01 wordt traditioneel gezien als uitkomst-maat en is daarom ook nu als uitkomst variabele genomen. Vraag TEVREDENHEIDALGEMEEN_02  t/m TEVREDENHEIDALGEMEEN_12 zijn algemene themavragen (detailvragen zijn voor nu out-of-scope), waarbij vragen 04, 05 en 11 afvallen omdat zij slechts aan een deel van de studenten gesteld zijn. De gebruikte rwa methode kan namelijk niet omgaan met studenten die sommige vragen niet hebben ingevuld, dus als we vragen 04, 05 en/of vraag 11 mee zouden nemen zou het totaal aantal respondenten die meegenomen kunnen worden voor berekening van de prioriteitenmatrix veel kleiner zijn.
+
+### Exclusie criteria & data bewerking
+Voor de berekening van de relatieve bijdrage via de rwa methode worden alleen studenten van de Hogeschool Utrecht worden gebruikt in de data analyse. Voor de verschil score HU - R6 voor elke vraag wordt de al eerder berekende delta uit de Beschrijvende Data Analyse gebruikt (deze is tijdens het project 'Significantie toetsing' berekend en wordt hier herbruikt). 
+
+Studenten met onvolledige responses op de uitkomst en voorspellende variabelen worden uit de data weggelaten.
+> RWA (zie uitleg verderop voor de keuze en uitleg van het RWA model) accepteert alleen 'volledige regels' (complete cases), dus een filtering is nodig waarbij studenten één of meerdere vragen niet beantwoord hebben die wél gebruikt worden in de RWA weggefilterd worden. Een andere optie is om 'missing values' op te vullen met de gemiddelde waarde, maar voor nu is hier niet voor gekozen. Het wegfilteren van studenten die deels missing responses hebben leidt tot het wegvallen van ongeveer 4% van de respondentdata. 
+
+Om de weegfactor mee te kunnen nemen in de rwa berekening en resulterende relatieve bijdrage wordt de respondentdata vermeerderd met behulp van de weegfactor. Een andere methode is mogelijk efficiënter maar is bij het onderzoeksteam niet bekend. Het gebruiken van de weegfactor en het vermeerderen van data werkt als volgt:
+De weegfactor die bij het benchmarkbestand wordt meegeleverd corrigeert voor verschillen in responspercentages tussen crohos en instelling. De weegfactor is hiermee een frequentietelling, d.w.z.: hoe vaak moet ik de betreffende meting meetellen, en heeft in deze HU dataset een waarde tussen 0.450 en 3.386. Om deze weegfactor correct in correlatie (rwa)-berekeningen mee te nemen is het nodig de dataset te herschalen met een factor 1000. Door te herschalen via een factor 1000 (d.w.z. een weegfactor van 0.450 wordt 450, en 3.386 wordt 3386) is het mogelijk om de oorspronkelijke dataset opnieuw op te bouwen waarin observaties worden vermeerderd met deze herschaalde weegfactor. Eén geënquêteerde student met een herschaalde weegfactor 450 komt dan in de herschaalde data 450 maal voor, enzovoorts.
 
 ### De rwa methode
-De relative weight analysis (rwa) is een manier om in een multiple lineaire regressie de mate waarin elke variabele bijdraagt aan de voorspelde waarde uit te drukken in een gewicht. Als de voorspellende variabelen niet gecorreleerd zijn aan elkaar is een rwa niet nodig: in dat geval reken je simpelweg voor elke voorspellende variabelen met de voorspelde variabele de correlatie uit. Deze correlaties kun je dan omrekenen naar een relatieve bijdrage per voorspellende variabele. Echter, zodra er sprake is van multicollineariteit (correlaties tussen voorspellende variabelen) is deze methode niet betrouwbaar en dus onbruikbaar ([bron](https://www.researchgate.net/publication/220030359_A_Heuristic_Method_for_Estimating_the_Relative_Weight_of_Predictor_Variables_in_Multiple_Regression. )).
+De relative weight analysis (rwa) is een manier om in een multiple lineaire regressie de mate waarin elke variabele bijdraagt aan de voorspelde waarde uit te drukken in een gewicht. Als de voorspellende variabelen niet gecorreleerd zijn aan elkaar is een rwa niet nodig: in dat geval reken je simpelweg voor elke voorspellende variabelen met de voorspelde variabele de correlatie uit. Deze correlaties kun je dan omrekenen naar een relatieve bijdrage per voorspellende variabele. Echter, zodra er sprake is van [multicollineariteit](https://en.wikipedia.org/wiki/Multicollinearity) (correlaties tussen voorspellende variabelen) is deze methode niet betrouwbaar en dus onbruikbaar ([bron](https://www.researchgate.net/publication/220030359_A_Heuristic_Method_for_Estimating_the_Relative_Weight_of_Predictor_Variables_in_Multiple_Regression. )). 
 
-In dit geval biedt een rwa uitkomst. In een rwa is namelijk een tussenstap ingebouwd waarin de set voorspellende variabelen omgerekend wordt naar [orthogonale](https://nl.wikipedia.org/wiki/Orthogonaal) variabelen. Dit is handig, want orthogonale variabelen zijn per definitie niet gecorreleerd. 
+Uit exploratieve analyses op onze respondentdata blijkt dat er inderdaad sprake is van multicollineariteit tussen de verschillende voorspellende variabelen, en deze vragen zijn dus niet onafhankelijk van elkaar. Dit maakt het toepassen en interpreteren van een 'standaard' statistisch model (bijv. multiple regressie) ingewikkeld.
 
-Praktisch gezien zijn dit de volgende stappen:
+In dit geval biedt een Relative Weight Analysis (RWA) uitkomst. In een rwa is namelijk een tussenstap ingebouwd waarin de set voorspellende variabelen omgerekend wordt naar [orthogonale](https://nl.wikipedia.org/wiki/Orthogonaal) variabelen. Dit is handig, want orthogonale variabelen zijn per definitie niet gecorreleerd. Een RWA is een model waarin voor een set aan voorspellende variabelen wordt berekend wat hun relatieve bijdrage is aan een uitkomst variabele. Deze bijdrage wordt uitgedrukt in een gewicht (tussen 0 en 1) die inhoudt in welke mate de voorspellende variabele bijdraagt aan de variantie in de uitkomst variabele. Omdat in de RWA methode de voorspellende variabelen worden getransformeerd tot onafhankelijk van elkaar, is vooraf geen eis
+van onafhankelijke voorspellende variabelen.
+
+Technisch gezien zijn dit de volgende stappen:
 1. Kies welke variabele Y je wilt voorspellen, en welke variabelen X de voorspellenden zullen zijn. 
 2. Selecteer de juiste data (eventueel met weging indien nodig)
 3. Bereken bijdrage per variabele via de rwa functie, dit zijn specifiek de volgende stappen:
@@ -118,8 +148,10 @@ Praktisch gezien zijn dit de volgende stappen:
     * Relatieve gewicht uitrekenen: gewicht / R^2 * 100
 
 Voor stap drie wordt de functie `rwa()` gebruikt in R. Meer informatie over deze functie is hier te vinden: https://github.com/martinctc/rwa
+Hier is ook terug te vinden dat vragenlijstdata valide is als input voor een RWA.
 
-[Is nog in ontwikkeling; methoden zijn nog niet definitief.]
+### Weergave
+Berekende data voor de relatieve bijdragen en verschil score per dwarsdoorsnede (vorm, type HO en croho) worden geexporteerd naar .csv en in Power BI ingeladen en gevisualiseerd. 
 
 ## Technische details
 Alle bovenstaande stappen zijn uitgevoerd in [R](https://www.r-project.org/), versie 4.0.5, binnen RStudio 1.4.1106. Berekeningen zijn gedraaid op de  [online onderzoeksomgeving van de Hogeschool Utrecht](https://datascience.hu.nl/): de High Performance Cloud (HPC) omgeving gehost door SURFsara. 
