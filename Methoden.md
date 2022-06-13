@@ -157,5 +157,5 @@ Hier is ook terug te vinden dat vragenlijstdata valide is als input voor een RWA
 Berekende data voor de relatieve bijdragen en verschil score per dwarsdoorsnede (vorm, type HO en croho) worden geexporteerd naar .csv en in Power BI ingeladen en gevisualiseerd. 
 
 ## Technische details
-Voor het jaar 2021 zijn alle bovenstaande stappen uitgevoerd in [R](https://www.r-project.org/), versie 4.0.5, binnen RStudio 1.4.1106. Berekeningen zijn gedraaid op de  [online onderzoeksomgeving van de Hogeschool Utrecht](https://datascience.hu.nl/): de High Performance Cloud (HPC) omgeving gehost door SURFsara. 
-Voor het jaar 2022 zijn alle stappen uitgevoerd in ...
+Voor het jaar 2021 zijn alle bovenstaande stappen uitgevoerd in [R](https://www.r-project.org/), versie 4.0.5, binnen RStudio 1.4.1106. Berekeningen zijn gedraaid op de [online onderzoeksomgeving van de Hogeschool Utrecht](https://datascience.hu.nl/): de High Performance Cloud (HPC) omgeving gehost door SURFsara. 
+Voor het jaar 2022 zijn alle stappen uitgevoerd in [R](https://www.r-project.org/), versie 4.1.3, binnen RStudio 2021.09.0 (Ghost Orchid). Berekeningen zijn gedraaid op de [online onderzoeksomgeving van de Hogeschool Utrecht](https://portal.live.surfresearchcloud.nl/): de Research Cloud (RC) omgeving van SURF. Hiervoor is gebruikgemaakt van van de Nederlandse nationale e-infrastructuur via een NWO beurs met referentie EINF-3303.
