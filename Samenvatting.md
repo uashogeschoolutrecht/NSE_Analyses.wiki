@@ -1,4 +1,4 @@
-Het Team Data & Analytics van de Hogeschool Utrecht (HU) heeft voor de jaren 2021 en 2022 een tweetal analyses uitgevoerd ter verrijking van de algemene statistieken die volgen uit de NSE data (d.w.z. aantal respondenten en gemiddelden). De onderzoeksvragen die hierbij centraal stonden zijn: 
+Het Team Data & Analytics van de Hogeschool Utrecht (HU) heeft voor de jaren 2021-2024 een tweetal analyses uitgevoerd ter verrijking van de algemene statistieken die volgen uit de NSE data (d.w.z. aantal respondenten en gemiddelden). De onderzoeksvragen die hierbij centraal stonden zijn: 
 
 ### **"Op welke thema's doet mijn opleiding het nu beter of minder goed dan vergelijkbare opleidingen bij andere instellingen?"**
  , 
